@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Quorum — Software made in Mongolia</title>
   <meta name="description" content="A few lines of code can spare someone a day of copying and pasting. We build software for the work that keeps repeating.">
-  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quorum — Software made in Mongolia">
   <meta property="og:description" content="A few lines of code can spare someone a day of copying and pasting. We build software for the work that keeps repeating.">
@@ -16,8 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://quorum.mn/en/">
   <link rel="alternate" hreflang="x-default" href="https://quorum.mn/">
   <link rel="icon" href="../assets/quorum.png?v=2" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css?v=contact3">
-  <script src="../assets/site.js?v=contact3" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=hig1">
+  <script src="../assets/site.js?v=hig1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -35,16 +37,21 @@
   </header>
   <main id="content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="studio">Mongolian software studio</p>
-          <h1 id="hero-title"><span class="line"><span>Time belongs</span></span> <span class="line"><span>to people.</span></span></h1>
-          <p class="hero-desc">A few lines of code can spare someone a day of copying and pasting. We build software for the work that keeps repeating.</p>
+      <div class="hero-copy wrap">
+        <p class="studio">Mongolian software studio</p>
+        <h1 id="hero-title"><span class="line"><span>Time belongs</span></span> <span class="line"><span>to people.</span></span></h1>
+        <p class="hero-desc">A few lines of code can spare someone a day of copying and pasting. We build software for the work that keeps repeating.</p>
+        <div class="hero-actions">
           <a class="button" href="https://intel.quorum.mn/">Visit the store<span aria-hidden="true">↗</span></a>
+          <a class="text-cta" href="../en/contact/">Contact us<span aria-hidden="true">›</span></a>
         </div>
-        <div class="instrument" aria-hidden="true">
-          <canvas class="dial"></canvas>
-          <img class="core" src="../assets/optical-core.webp?v=2" alt="" width="1152" height="1152" fetchpriority="high">
+      </div>
+      <div class="wrap">
+        <div class="instrument-tile">
+          <div class="instrument" aria-hidden="true">
+            <canvas class="dial"></canvas>
+            <img class="core" src="../assets/optical-core.webp?v=2" alt="" width="1152" height="1152" fetchpriority="high">
+          </div>
         </div>
       </div>
     </section>
@@ -54,32 +61,30 @@
         <article><h3>Our mission</h3><p>We start by watching how people do a job. Then we write and test software for the steps that repeat, so the person doing the work can check the result.</p></article>
         <article><h3>Our goal</h3><p>We want people to have time to think through a decision or give a colleague a hand.</p></article>
       </div>
+      <figure class="sheet">
+        <figcaption>
+          <ol class="steps">
+            <li>Watch the work done by hand</li>
+            <li>Automate the repeats</li>
+            <li>A person checks the result</li>
+          </ol>
+        </figcaption>
+        <div class="ledger" aria-hidden="true">
+          <table>
+            <thead><tr><th>№</th><th>Date</th><th>Invoice</th><th>Amount, ₮</th><th>Checked</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </figure>
     </section>
-    <figure class="sheet wrap">
-      <figcaption>
-        <ol class="steps">
-          <li>Watch the work done by hand</li>
-          <li>Automate the repeats</li>
-          <li>A person checks the result</li>
-        </ol>
-      </figcaption>
-      <div class="ledger" aria-hidden="true">
-        <table>
-          <thead><tr><th>№</th><th>Date</th><th>Invoice</th><th>Amount, ₮</th><th>Checked</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </figure>
-    <section id="store" class="store wrap" aria-labelledby="shop-title">
-      <div>
+    <div class="wrap">
+      <section id="store" class="store" aria-labelledby="shop-title">
         <svg class="intel-dial" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><circle cx="16" cy="16" r="9"/><path d="M16 7v3m9 6h-3M16 25v-3M7 16h3"/><path class="needle" d="M16 16l5-5"/><circle class="pivot" cx="16" cy="16" r="2"/></svg>
         <h2 id="shop-title">Intel Quorum</h2>
-      </div>
-      <div>
         <p>Browse Quorum’s collection of digital tools and step-by-step guides.</p>
         <a class="button" href="https://intel.quorum.mn/">Visit the store<span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </main>
   <footer class="wrap footer">

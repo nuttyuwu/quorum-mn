@@ -6,8 +6,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.querySelector('.hero .dial');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const css = getComputedStyle(document.documentElement);
-  const [MUTED, BRASS, LUME] = ['--muted', '--brass', '--lume'].map(n => css.getPropertyValue(n).trim());
+  const css = getComputedStyle(canvas); // the tile is dark in both colour schemes and defines these
+  const [MUTED, BRASS, LUME] = ['--dial-muted', '--dial-tint', '--dial-lume'].map(n => css.getPropertyValue(n).trim());
   const TICKS = 288, TAU = Math.PI * 2, SWEEP_AT = 650, SWEEP_FOR = 2600;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
   const clamp = t => Math.min(1, Math.max(0, t));
@@ -40,7 +40,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (near) { ctx.strokeStyle = LUME; ctx.globalAlpha = near; ctx.stroke(); }
     }
     ctx.fillStyle = MUTED;
-    ctx.font = `340 ${Math.round(s * .034)}px "Noto Serif Display", Georgia, serif`;
+    ctx.font = `500 ${Math.round(s * .032)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     [24, 6, 12, 18].forEach((n, k) => {
@@ -89,7 +89,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }).observe(canvas);
-  document.fonts.load(`340 20px "Noto Serif Display"`).then(draw, () => {});
 
   if (!still) {
     canvas.closest('.hero').addEventListener('pointermove', e => {

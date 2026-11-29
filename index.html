@@ -2,10 +2,12 @@
 <html lang="mn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Quorum — Монголд бүтээсэн программ хангамж</title>
   <meta name="description" content="Өдөржин мэдээлэл хуулж суух ажлыг хэдхэн мөр кодоор шийдэж болно. Бид ийм давтагддаг ажлыг автоматжуулах программ бүтээдэг.">
-  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quorum — Монголд бүтээсэн программ хангамж">
   <meta property="og:description" content="Өдөржин мэдээлэл хуулж суух ажлыг хэдхэн мөр кодоор шийдэж болно. Бид ийм давтагддаг ажлыг автоматжуулах программ бүтээдэг.">
@@ -16,8 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://quorum.mn/en/">
   <link rel="alternate" hreflang="x-default" href="https://quorum.mn/">
   <link rel="icon" href="./assets/quorum.png?v=2" type="image/png">
-  <link rel="stylesheet" href="./assets/site.css?v=contact3">
-  <script src="./assets/site.js?v=contact3" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=hig1">
+  <script src="./assets/site.js?v=hig1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Үндсэн хэсэг рүү очих</a>
@@ -35,16 +37,21 @@
   </header>
   <main id="content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="studio">Монголын программ хангамжийн студи</p>
-          <h1 id="hero-title"><span class="line"><span>Хүний цаг</span></span> <span class="line"><span>үнэ цэнтэй.</span></span></h1>
-          <p class="hero-desc">Өдөржин мэдээлэл хуулж суух ажлыг хэдхэн мөр кодоор шийдэж болно. Бид ийм давтагддаг ажлыг автоматжуулах программ бүтээдэг.</p>
+      <div class="hero-copy wrap">
+        <p class="studio">Монголын программ хангамжийн студи</p>
+        <h1 id="hero-title"><span class="line"><span>Хүний цаг</span></span> <span class="line"><span>үнэ цэнтэй.</span></span></h1>
+        <p class="hero-desc">Өдөржин мэдээлэл хуулж суух ажлыг хэдхэн мөр кодоор шийдэж болно. Бид ийм давтагддаг ажлыг автоматжуулах программ бүтээдэг.</p>
+        <div class="hero-actions">
           <a class="button" href="https://intel.quorum.mn/">Дэлгүүрт зочлох<span aria-hidden="true">↗</span></a>
+          <a class="text-cta" href="./contact/">Холбогдох<span aria-hidden="true">›</span></a>
         </div>
-        <div class="instrument" aria-hidden="true">
-          <canvas class="dial"></canvas>
-          <img class="core" src="./assets/optical-core.webp?v=2" alt="" width="1152" height="1152" fetchpriority="high">
+      </div>
+      <div class="wrap">
+        <div class="instrument-tile">
+          <div class="instrument" aria-hidden="true">
+            <canvas class="dial"></canvas>
+            <img class="core" src="./assets/optical-core.webp?v=2" alt="" width="1152" height="1152" fetchpriority="high">
+          </div>
         </div>
       </div>
     </section>
@@ -54,32 +61,30 @@
         <article><h3>Бидний эрхэм зорилго</h3><p>Эхлээд бид хүмүүс ажлаа хэрхэн хийдгийг ажигладаг. Тэгээд байнга давтагддаг хэсгийг нь автоматжуулж, хүн өөрөө үр дүнг нь шалгах боломжтой программ бичиж туршдаг.</p></article>
         <article><h3>Бидний зорилго</h3><p>Хүмүүс шийдвэрээ яаралгүй гаргаж, хамт ажилладаг хүндээ туслах завтай байгаасай гэж бид хүсдэг.</p></article>
       </div>
+      <figure class="sheet">
+        <figcaption>
+          <ol class="steps">
+            <li>Гараар хийж буй ажлыг ажиглана</li>
+            <li>Давтагдах хэсгийг автоматжуулна</li>
+            <li>Хүн үр дүнг шалгана</li>
+          </ol>
+        </figcaption>
+        <div class="ledger" aria-hidden="true">
+          <table>
+            <thead><tr><th>№</th><th>Огноо</th><th>Нэхэмжлэх</th><th>Дүн, ₮</th><th>Шалгасан</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </figure>
     </section>
-    <figure class="sheet wrap">
-      <figcaption>
-        <ol class="steps">
-          <li>Гараар хийж буй ажлыг ажиглана</li>
-          <li>Давтагдах хэсгийг автоматжуулна</li>
-          <li>Хүн үр дүнг шалгана</li>
-        </ol>
-      </figcaption>
-      <div class="ledger" aria-hidden="true">
-        <table>
-          <thead><tr><th>№</th><th>Огноо</th><th>Нэхэмжлэх</th><th>Дүн, ₮</th><th>Шалгасан</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </figure>
-    <section id="store" class="store wrap" aria-labelledby="shop-title">
-      <div>
+    <div class="wrap">
+      <section id="store" class="store" aria-labelledby="shop-title">
         <svg class="intel-dial" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8"/><circle cx="16" cy="16" r="9"/><path d="M16 7v3m9 6h-3M16 25v-3M7 16h3"/><path class="needle" d="M16 16l5-5"/><circle class="pivot" cx="16" cy="16" r="2"/></svg>
         <h2 id="shop-title">Intel Quorum</h2>
-      </div>
-      <div>
         <p>Quorum-ийн дижитал хэрэгсэл, алхам алхмаар тайлбарласан гарын авлагуудыг эндээс үзээрэй.</p>
         <a class="button" href="https://intel.quorum.mn/">Дэлгүүрт зочлох<span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </main>
   <footer class="wrap footer">
