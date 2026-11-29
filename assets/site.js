@@ -6,7 +6,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.querySelector('.hero .dial');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const css = getComputedStyle(canvas); // the tile is dark in both colour schemes and defines these
+  const css = getComputedStyle(canvas); // the dial sits on black in both colour schemes; .stage defines these
   const [MUTED, BRASS, LUME] = ['--dial-muted', '--dial-tint', '--dial-lume'].map(n => css.getPropertyValue(n).trim());
   const TICKS = 288, TAU = Math.PI * 2, SWEEP_AT = 650, SWEEP_FOR = 2600;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;

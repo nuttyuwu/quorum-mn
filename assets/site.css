@@ -13,7 +13,6 @@
   --tint: #8a6a2f;                    /* brass, darkened for light mode (5:1 on white) */
   --on-tint: #fff;
   --material: rgb(255 255 255 / .72);
-  --tile-dark: #000;                  /* the dial tile is a watch face in both modes */
   --radius: 28px;
   --pad: 16px;                        /* inner corner = --radius − --pad, so corners stay concentric */
   --gutter: clamp(16px, 4.5vw, 64px);
@@ -29,7 +28,7 @@
     --label: #f5f5f7; --label-2: #a1a1a6;
     --separator: rgb(84 84 88 / .6); --fill: rgb(118 118 128 / .24); --knob: #636366;
     --tint: #d1ad72; --on-tint: #000;
-    --material: rgb(22 22 23 / .72); --tile-dark: #1c1c1e;
+    --material: rgb(22 22 23 / .72);
   }
 }
 @media (prefers-contrast: more) {
@@ -53,7 +52,7 @@ h1, h2 { text-wrap: balance; font-weight: 600; }
 /* Navigation bar: a translucent material, no hairline. */
 .mast { position: sticky; top: 0; z-index: 3; background: var(--material); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); view-transition-name: mast; }
 @supports not (backdrop-filter: blur(1px)) { .mast { background: var(--bg); } }
-.mast-inner { height: 64px; display: flex; align-items: center; gap: 10px; }
+.mast-inner { width: 100%; height: 64px; display: flex; align-items: center; gap: 10px; }
 .wordmark { display: inline-flex; min-height: 44px; align-items: center; }
 .wordmark img { display: block; width: 104px; height: auto; }
 .main-nav { display: flex; gap: clamp(6px, 2vw, 28px); margin: 0 clamp(4px, 2vw, 24px) 0 auto; }
@@ -92,8 +91,9 @@ h1 .line { display: block; overflow: hidden; padding: .06em 0 .12em; margin: -.0
 h1 .line > span { display: block; }
 .hero-desc { max-width: 40ch; font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.38; color: var(--label-2); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 28px; margin-top: 28px; }
-.instrument-tile { display: grid; place-items: center; margin-top: clamp(40px, 6vw, 72px); padding: clamp(20px, 4vw, 56px); border-radius: var(--radius); background: var(--tile-dark); --dial-muted: #8e8e93; --dial-tint: #d1ad72; --dial-lume: #f5f5f7; }
-.instrument { position: relative; aspect-ratio: 1; width: min(100%, 600px, 74svh); }
+.stage { display: grid; place-items: center; margin-top: clamp(40px, 6vw, 72px); --dial-muted: #8e8e93; --dial-tint: #d1ad72; --dial-lume: #f5f5f7; }
+/* The render needs a black ground: unseen on the dark page, a round watch face in light mode. */
+.instrument { position: relative; aspect-ratio: 1; width: min(100%, 600px, 74svh); border-radius: 50%; background: #000; box-shadow: 0 0 0 clamp(12px, 2vw, 24px) #000; }
 .dial { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Screen blending drops the render's black ground; the hand drawn beneath shows through the glass. */
 .core { position: absolute; left: 12%; top: 11%; width: 76%; height: auto; mix-blend-mode: screen; filter: contrast(1.14); clip-path: circle(47%); pointer-events: none; }
@@ -150,7 +150,7 @@ h1 .line > span { display: block; }
 .address::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--tint); scale: 0 1; transform-origin: right; transition: scale .5s cubic-bezier(.2, .8, .2, 1); }
 .address:hover::after, .address:focus-visible::after { scale: 1 1; transform-origin: left; }
 
-.footer { display: flex; align-items: center; justify-content: space-between; padding-block: 20px calc(20px + env(safe-area-inset-bottom)); font-size: .8125rem; color: var(--label-2); }
+.footer { width: 100%; display: flex; align-items: center; justify-content: space-between; padding-block: 20px calc(20px + env(safe-area-inset-bottom)); font-size: .8125rem; color: var(--label-2); }
 .footer .wordmark img { width: 84px; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; transition: color .2s; }
 .text-link:hover { color: var(--label); }
